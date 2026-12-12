@@ -1,14 +1,14 @@
 .vscode/**
 .vscode-test/**
 src/**
+tests/**
 node_modules/**
 out/**/*.map
-
 .gitignore
 tsconfig.json
 *.tsbuildinfo
 *.vsix
-
+cmd.md
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*

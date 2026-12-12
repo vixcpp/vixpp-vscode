@@ -1,158 +1,67 @@
 {
   "name": "vixpp-vscode",
   "displayName": "Vix",
-  "description": "VS Code support for Vix and Vix++ files.",
-  "version": "0.1.4",
+  "description": "Official Vix extension for C++ development, libraries, packages and toolchain integration.",
+  "version": "0.2.0",
   "publisher": "vixcpp",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/vixcpp/vixpp-vscode.git"
-  },
+  "repository": { "type": "git", "url": "https://github.com/vixcpp/vixpp-vscode.git" },
   "homepage": "https://github.com/vixcpp/vixpp-vscode",
-  "bugs": {
-    "url": "https://github.com/vixcpp/vixpp-vscode/issues"
-  },
-  "engines": {
-    "vscode": "^1.90.0"
-  },
-  "categories": [
-    "Programming Languages",
-    "Other"
-  ],
-  "keywords": [
-    "vix",
-    "vixpp",
-    "vix++",
-    "cpp",
-    "c++",
-    "vix language",
-    "vix runtime"
-  ],
-  "icon": "icons/vixpp.png",
+  "bugs": { "url": "https://github.com/vixcpp/vixpp-vscode/issues" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "keywords": ["vix", "cpp", "c++", "toolchain", "package manager"],
+  "icon": "icons/vix.png",
   "main": "./out/extension.js",
   "activationEvents": [
-    "onLanguage:vix",
-    "onCommand:vixpp.runFile",
-    "onCommand:vixpp.buildFile",
-    "onCommand:vixpp.checkFile"
+    "onCommand:vix.newProject", "onCommand:vix.initProject", "onCommand:vix.build",
+    "onCommand:vix.run", "onCommand:vix.test", "onCommand:vix.dev",
+    "onCommand:vix.format", "onCommand:vix.showVersion", "onCommand:vix.add",
+    "onCommand:vix.remove", "onCommand:vix.install", "onCommand:vix.update",
+    "onCommand:vix.publish"
   ],
   "contributes": {
-    "languages": [
-      {
-        "id": "vix",
-        "aliases": [
-          "Vix",
-          "Vix++",
-          "vix"
-        ],
-        "extensions": [
-          ".vix"
-        ],
-        "configuration": "./language-configuration.json"
-      }
-    ],
-    "iconThemes": [
-      {
-        "id": "vix-icons",
-        "label": "Vix Icons",
-        "path": "./file-icon-theme.json"
-      }
-    ],
-    "grammars": [
-      {
-        "language": "vix",
-        "scopeName": "source.vix",
-        "path": "./syntaxes/vix.tmLanguage.json"
-      }
-    ],
-    "snippets": [
-      {
-        "language": "vix",
-        "path": "./snippets/vix.json"
-      }
-    ],
     "commands": [
-      {
-        "command": "vixpp.runFile",
-        "title": "Vix++: Run Current File",
-        "category": "Vix++"
-      },
-      {
-        "command": "vixpp.buildFile",
-        "title": "Vix++: Build Current File",
-        "category": "Vix++"
-      },
-      {
-        "command": "vixpp.checkFile",
-        "title": "Vix++: Check Current File",
-        "category": "Vix++"
-      }
+      { "command": "vix.newProject", "title": "New Project", "category": "Vix" },
+      { "command": "vix.initProject", "title": "Initialize Project", "category": "Vix" },
+      { "command": "vix.build", "title": "Build", "category": "Vix" },
+      { "command": "vix.run", "title": "Run", "category": "Vix" },
+      { "command": "vix.test", "title": "Test", "category": "Vix" },
+      { "command": "vix.dev", "title": "Dev", "category": "Vix" },
+      { "command": "vix.format", "title": "Format", "category": "Vix" },
+      { "command": "vix.showVersion", "title": "Show Version", "category": "Vix" },
+      { "command": "vix.add", "title": "Add Package", "category": "Vix" },
+      { "command": "vix.remove", "title": "Remove Package", "category": "Vix" },
+      { "command": "vix.install", "title": "Install Packages", "category": "Vix" },
+      { "command": "vix.update", "title": "Update Packages", "category": "Vix" },
+      { "command": "vix.publish", "title": "Publish Package", "category": "Vix" }
     ],
     "menus": {
-      "editor/title": [
-        {
-          "command": "vixpp.runFile",
-          "when": "resourceLangId == vix",
-          "group": "navigation"
-        }
-      ],
-      "editor/context": [
-        {
-          "command": "vixpp.runFile",
-          "when": "resourceLangId == vix",
-          "group": "vixpp@1"
-        },
-        {
-          "command": "vixpp.buildFile",
-          "when": "resourceLangId == vix",
-          "group": "vixpp@2"
-        },
-        {
-          "command": "vixpp.checkFile",
-          "when": "resourceLangId == vix",
-          "group": "vixpp@3"
-        }
-      ],
-      "commandPalette": [
-        {
-          "command": "vixpp.runFile",
-          "when": "resourceLangId == vix"
-        },
-        {
-          "command": "vixpp.buildFile",
-          "when": "resourceLangId == vix"
-        },
-        {
-          "command": "vixpp.checkFile",
-          "when": "resourceLangId == vix"
-        }
+      "explorer/context": [
+        { "command": "vix.build", "when": "resourceFilename == vix.toml || resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx", "group": "vix@1" },
+        { "command": "vix.run", "when": "resourceFilename == vix.toml || resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx", "group": "vix@2" },
+        { "command": "vix.test", "when": "resourceFilename == vix.toml", "group": "vix@3" },
+        { "command": "vix.publish", "when": "resourceFilename == vix.package.toml", "group": "vix@4" }
       ]
     },
     "configuration": {
       "title": "Vix",
       "properties": {
-        "vixpp.vixppPath": {
-          "type": "string",
-          "default": "vix++",
-          "description": "Path to the vix++ executable."
-        },
-        "vixpp.vixPath": {
-          "type": "string",
-          "default": "vix",
-          "description": "Path to the vix executable used by vix++."
-        },
-        "vixpp.buildDir": {
-          "type": "string",
-          "default": ".vix/build/vixpp",
-          "description": "Directory used by vix++ for generated C++ files."
+        "vix.executablePath": {
+          "type": "string", "default": "vix",
+          "description": "Path to the installed Vix executable, or a command on PATH."
         }
       }
-    }
+    },
+    "taskDefinitions": [
+      { "type": "vix", "required": ["command"], "properties": {
+        "command": { "type": "string" }, "cwd": { "type": "string" }
+      } }
+    ]
   },
   "scripts": {
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test tests/*.test.js",
     "package": "vsce package",
     "vscode:prepublish": "npm run compile"
   },
