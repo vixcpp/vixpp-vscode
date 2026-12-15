@@ -1,62 +1,165 @@
 {
   "name": "vixpp-vscode",
   "displayName": "Vix",
-  "description": "Official Vix extension for C++ development, libraries, packages and toolchain integration.",
+  "description": "Official VS Code extension for the Vix C++ programming platform.",
   "version": "0.2.0",
   "publisher": "vixcpp",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/vixcpp/vixpp-vscode.git" },
-  "homepage": "https://github.com/vixcpp/vixpp-vscode",
-  "bugs": { "url": "https://github.com/vixcpp/vixpp-vscode/issues" },
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Other"],
-  "keywords": ["vix", "cpp", "c++", "toolchain", "package manager"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vixcpp/vixpp-vscode.git"
+  },
+  "homepage": "https://vixcpp.com",
+  "bugs": {
+    "url": "https://github.com/vixcpp/vixpp-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "vix",
+    "cpp",
+    "c++",
+    "toolchain",
+    "package manager"
+  ],
   "icon": "icons/vix.png",
   "main": "./out/extension.js",
   "activationEvents": [
-    "onCommand:vix.newProject", "onCommand:vix.initProject", "onCommand:vix.build",
-    "onCommand:vix.run", "onCommand:vix.test", "onCommand:vix.dev",
-    "onCommand:vix.format", "onCommand:vix.showVersion", "onCommand:vix.add",
-    "onCommand:vix.remove", "onCommand:vix.install", "onCommand:vix.update",
+    "onCommand:vix.newProject",
+    "onCommand:vix.initProject",
+    "onCommand:vix.build",
+    "onCommand:vix.run",
+    "onCommand:vix.test",
+    "onCommand:vix.dev",
+    "onCommand:vix.format",
+    "onCommand:vix.showVersion",
+    "onCommand:vix.add",
+    "onCommand:vix.remove",
+    "onCommand:vix.install",
+    "onCommand:vix.update",
     "onCommand:vix.publish"
   ],
   "contributes": {
     "commands": [
-      { "command": "vix.newProject", "title": "New Project", "category": "Vix" },
-      { "command": "vix.initProject", "title": "Initialize Project", "category": "Vix" },
-      { "command": "vix.build", "title": "Build", "category": "Vix" },
-      { "command": "vix.run", "title": "Run", "category": "Vix" },
-      { "command": "vix.test", "title": "Test", "category": "Vix" },
-      { "command": "vix.dev", "title": "Dev", "category": "Vix" },
-      { "command": "vix.format", "title": "Format", "category": "Vix" },
-      { "command": "vix.showVersion", "title": "Show Version", "category": "Vix" },
-      { "command": "vix.add", "title": "Add Package", "category": "Vix" },
-      { "command": "vix.remove", "title": "Remove Package", "category": "Vix" },
-      { "command": "vix.install", "title": "Install Packages", "category": "Vix" },
-      { "command": "vix.update", "title": "Update Packages", "category": "Vix" },
-      { "command": "vix.publish", "title": "Publish Package", "category": "Vix" }
+      {
+        "command": "vix.newProject",
+        "title": "New Project",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.initProject",
+        "title": "Initialize Project",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.build",
+        "title": "Build",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.run",
+        "title": "Run",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.test",
+        "title": "Test",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.dev",
+        "title": "Dev",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.format",
+        "title": "Format",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.showVersion",
+        "title": "Show Version",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.add",
+        "title": "Add Package",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.remove",
+        "title": "Remove Package",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.install",
+        "title": "Install Packages",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.update",
+        "title": "Update Packages",
+        "category": "Vix"
+      },
+      {
+        "command": "vix.publish",
+        "title": "Publish Package",
+        "category": "Vix"
+      }
     ],
     "menus": {
       "explorer/context": [
-        { "command": "vix.build", "when": "resourceFilename == vix.toml || resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx", "group": "vix@1" },
-        { "command": "vix.run", "when": "resourceFilename == vix.toml || resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx", "group": "vix@2" },
-        { "command": "vix.test", "when": "resourceFilename == vix.toml", "group": "vix@3" },
-        { "command": "vix.publish", "when": "resourceFilename == vix.package.toml", "group": "vix@4" }
+        {
+          "command": "vix.build",
+          "when": "resourceFilename == vix.toml || resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "vix@1"
+        },
+        {
+          "command": "vix.run",
+          "when": "resourceFilename == vix.toml || resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "vix@2"
+        },
+        {
+          "command": "vix.test",
+          "when": "resourceFilename == vix.toml",
+          "group": "vix@3"
+        },
+        {
+          "command": "vix.publish",
+          "when": "resourceFilename == vix.package.toml",
+          "group": "vix@4"
+        }
       ]
     },
     "configuration": {
       "title": "Vix",
       "properties": {
         "vix.executablePath": {
-          "type": "string", "default": "vix",
+          "type": "string",
+          "default": "vix",
           "description": "Path to the installed Vix executable, or a command on PATH."
         }
       }
     },
     "taskDefinitions": [
-      { "type": "vix", "required": ["command"], "properties": {
-        "command": { "type": "string" }, "cwd": { "type": "string" }
-      } }
+      {
+        "type": "vix",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          }
+        }
+      }
     ]
   },
   "scripts": {
@@ -68,7 +171,7 @@
   "devDependencies": {
     "@types/node": "^20.11.30",
     "@types/vscode": "^1.90.0",
-    "typescript": "^5.4.5",
-    "@vscode/vsce": "^2.26.1"
+    "@vscode/vsce": "^2.26.1",
+    "typescript": "^5.4.5"
   }
 }

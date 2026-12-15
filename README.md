@@ -1,49 +1,217 @@
-# Vix for VS Code
+# Vix for Visual Studio Code
 
-The official extension for the Vix C++ Toolchain. Use it to create, build, run, test, format and manage native Vix projects from VS Code. It uses your installed `vix` command; it does not install a compiler, replace C++ editor support or change IntelliSense settings.
+[Website](https://vixcpp.com) | [Documentation](https://vixcpp.com/docs/) | [Downloads](https://vixcpp.com/downloads/) | [Registry](https://registry.vixcpp.com)
 
-![Official Vix fox logo](icons/vix.png)
+Vix is a C++ programming platform for native software development. The Vix extension for Visual Studio Code lets you work with the Vix Toolchain directly from the editor. You can create projects, build and run C++ programs, run tests, format source files, and manage package dependencies.
 
-## Requirements
+## Prerequisites
 
-Install a compatible Vix Toolchain and a C++ compiler. The extension checks `vix --version` when you invoke a command. Set **Vix: Executable Path** (`vix.executablePath`) if `vix` is not on the VS Code process `PATH` or you want a specific installation. The path may contain spaces.
+You'll need the following tools installed on your machine:
 
-Workspace Trust is required before the extension executes Toolchain commands. Opening a project never runs `vix install`, `vix update` or `vix publish` automatically. The extension makes no hidden network requests and stores no Registry credentials.
+- [Vix](https://vixcpp.com/downloads/)
+- A compatible C++ compiler
+
+The extension uses the `vix` executable already installed on your system. It does not include a compiler or debugger.
+
+To check whether Vix is installed, open a terminal and run:
+
+```bash
+vix --version
+```
+
+Vix has its own build engine, so you don't need CMake or Ninja to work with ordinary native Vix projects.
+
+If you're already using the C/C++ extension or clangd for code completion, navigation, or diagnostics, you can continue using them alongside Vix.
+
+## Getting started
+
+Open the Command Palette (`Ctrl+Shift+P` on Linux and Windows) and select **Vix: New Project**. Choose where you want to create your project, then open the generated directory in VS Code.
+
+If you already have a directory containing C++ source files, use **Vix: Initialize Project** instead.
+
+Native Vix projects are configured through a `vix.toml` file. See the [manifest documentation](https://vixcpp.com/docs/toolchain/manifests/vix-toml/) for information about source files, targets, dependencies, and build configuration.
+
+Once your project is open, use **Vix: Build** to build it or **Vix: Run** to build and execute it.
+
+You can also run these commands from the integrated terminal:
+
+```bash
+vix build
+vix run
+```
+
+## Running a C++ file
+
+You don't need to create a project every time you want to try something in C++.
+
+Create a file named `main.cpp`:
+
+```cpp
+#include <vix/Print.hpp>
+
+int main()
+{
+    vix::print("Hello, Vix!");
+    return 0;
+}
+```
+
+With the file open, select **Vix: Run** from the Command Palette.
+
+If you prefer working from the terminal, run:
+
+```bash
+vix run main.cpp
+```
+
+To produce an executable without running the program, use **Vix: Build**.
+
+For more information, see [`vix run`](https://vixcpp.com/docs/toolchain/commands/run/) and [`vix build`](https://vixcpp.com/docs/toolchain/commands/build/).
+
+## Working with projects
+
+The extension looks for `vix.toml` in the active file's parent directories to determine which project you're working on.
+
+This is particularly useful when you have several Vix projects in the same workspace. You don't need to change the workspace root every time you switch projects. Open a source file belonging to the project you want to build or run.
+
+If there is no active file and several projects are available, you'll be asked to select one.
+
+### Development
+
+If you're making changes to a program and want to rebuild it automatically, use **Vix: Dev**.
+
+The development session runs in an integrated terminal, where you can follow the build output and interact with your program. Press `Ctrl+C` to interrupt the session.
+
+See [`vix dev`](https://vixcpp.com/docs/toolchain/commands/dev/) for details on file watching, rebuilding, and process restarts.
+
+### Testing
+
+Use **Vix: Test** to run the tests registered in your project. The results are displayed in the integrated terminal.
+
+See [`vix test`](https://vixcpp.com/docs/toolchain/commands/test/) for information about registering and running tests.
+
+### Formatting
+
+You can format C++ source files using **Vix: Format**. The formatting behavior is determined by the installed Vix Toolchain.
+
+See [`vix fmt`](https://vixcpp.com/docs/toolchain/commands/fmt/) for the available formatting options.
 
 ## Commands
 
-Open a `vix.toml`, `vix.package.toml` or C++ source file, then use the Command Palette. An active file selects its closest enclosing native project. With no active project, the extension lets you select among open project roots. Build and Run can also use a standalone `.cpp`, `.cc`, `.cxx` or `.c++` file.
+The following commands are available from the Command Palette.
 
-| Command | Vix operation |
-| --- | --- |
-| Vix: New Project | `vix new <path>` |
-| Vix: Initialize Project | `vix init` in the selected folder |
-| Vix: Build | `vix build` or `vix build <source>` |
-| Vix: Run | `vix run` or `vix run <source>` |
-| Vix: Test | `vix test` |
-| Vix: Dev | `vix dev` |
-| Vix: Format | `vix fmt` or `vix fmt <source>` |
-| Vix: Show Version | `vix --version` |
-| Vix: Add Package | `vix add <publisher/package>` or `vix add <git-url>` |
-| Vix: Remove Package | `vix remove <declared-root-package>` |
-| Vix: Install Packages | `vix install` |
-| Vix: Update Packages | `vix update` |
-| Vix: Publish Package | `vix publish` |
+| Command                 | Toolchain command                                                    |
+| ----------------------- | -------------------------------------------------------------------- |
+| Vix: New Project        | [`vix new`](https://vixcpp.com/docs/toolchain/commands/new/)         |
+| Vix: Initialize Project | [`vix init`](https://vixcpp.com/docs/toolchain/commands/init/)       |
+| Vix: Build              | [`vix build`](https://vixcpp.com/docs/toolchain/commands/build/)     |
+| Vix: Run                | [`vix run`](https://vixcpp.com/docs/toolchain/commands/run/)         |
+| Vix: Dev                | [`vix dev`](https://vixcpp.com/docs/toolchain/commands/dev/)         |
+| Vix: Test               | [`vix test`](https://vixcpp.com/docs/toolchain/commands/test/)       |
+| Vix: Format             | [`vix fmt`](https://vixcpp.com/docs/toolchain/commands/fmt/)         |
+| Vix: Add Package        | [`vix add`](https://vixcpp.com/docs/toolchain/commands/add/)         |
+| Vix: Remove Package     | [`vix remove`](https://vixcpp.com/docs/toolchain/commands/remove/)   |
+| Vix: Install Packages   | [`vix install`](https://vixcpp.com/docs/toolchain/commands/install/) |
+| Vix: Update Packages    | [`vix update`](https://vixcpp.com/docs/toolchain/commands/update/)   |
+| Vix: Publish Package    | [`vix publish`](https://vixcpp.com/docs/toolchain/commands/publish/) |
+| Vix: Show Version       | `vix --version`                                                      |
 
-Run, Dev, Test, Format and package commands run in native VS Code task terminals with the selected project's working directory. The terminal supports program input, Ctrl+C, Vix's browser-assisted publication, and the complete CLI output. Build streams to the Vix Build output channel so project-relative diagnostic paths can be resolved against the selected native project, including nested projects. Build can be cancelled from VS Code's progress notification. Paths and arguments are passed as separate process tokens. Package resolution, manifest transactions, credentials, signature verification and lockfiles remain Vix CLI responsibilities. `vix publish` is invoked only by explicit command and requires `vix.package.toml`.
+## Diagnostics
 
-**Build** reads Vix's rendered diagnostic locations to show source errors and warnings with their code, line and column in the Problems panel. Full compiler notes and diagnostics without source locations remain visible in the Build output channel. This parser does not reinterpret diagnostic meanings or guess missing source locations. Existing C++ and clangd diagnostics are unaffected. Blank `vix.toml` and `vix.package.toml` files offer minimal completion snippets; the CLI validates manifests.
+When a build reports errors or warnings, you can find those with source locations in the Problems panel. Selecting a problem takes you to the corresponding location in your source code.
 
-For Toolchain and manifest details, see [Vix documentation](https://vixcpp.com/docs) and `vix help <command>`.
+Sometimes a build fails for reasons that cannot be associated with a particular line of C++ code. This can happen during project configuration or dependency resolution. In these cases, check the **Vix Build** output channel for the complete diagnostic.
 
-## Projects and limitations
+If you're unfamiliar with a diagnostic code reported by Vix, look it up in the [diagnostic reference](https://vixcpp.com/docs/diagnostics/).
 
-The extension discovers native projects from actual `vix.toml` files, and recognizes `vix.package.toml` for publication. It examines the selected file's ancestors and open project roots. It does not crawl package caches or large directory trees on activation. Open a file in a deeply nested project to select that project directly. When several open projects are possible, choose one explicitly.
+You can cancel an ongoing build from the VS Code progress notification.
 
-Linux desktop VS Code is the qualified development environment. Windows, macOS, remote and web extension hosts have not been qualified. Build diagnostics use the CLI's human-readable format. Compiler notes with reliable coordinates appear as related Problems information; other notes and unusual multi-location cases remain in the Build output channel. No automatic C++ IntelliSense provider or compilation database is added: existing C++ editor integration remains in control.
+## Package management
+
+Packages can be added to a project using **Vix: Add Package**. You can browse available packages in the [Vix Registry](https://registry.vixcpp.com/).
+
+If you've just opened an existing project and need to install its locked dependencies, use **Vix: Install Packages**. To update those dependencies, use **Vix: Update Packages**.
+
+To publish a package, your project must contain a `vix.package.toml` file. Once the package is ready, select **Vix: Publish Package** and follow the instructions in the terminal.
+
+Package resolution, lockfiles, authentication, and package verification are handled by Vix itself rather than the extension.
+
+For more information:
+
+- [Dependencies](https://vixcpp.com/docs/toolchain/dependencies/)
+- [Package manifests](https://vixcpp.com/docs/toolchain/manifests/vix-package-toml/)
+- [Registry](https://vixcpp.com/docs/toolchain/registry/)
+
+## Manifest files
+
+Completion snippets are available for `vix.toml` and `vix.package.toml` when starting with an empty manifest.
+
+For the available configuration fields, their accepted values, and validation rules, refer to the [project and package file documentation](https://vixcpp.com/docs/toolchain/manifests/).
+
+Manifests are validated by the Vix Toolchain.
+
+## Settings
+
+If the extension cannot find Vix, make sure the directory containing the `vix` executable is available on the `PATH` used by VS Code.
+
+You can also specify the executable directly using the **Vix: Executable Path** setting.
+
+For example, in your `settings.json`:
+
+```json
+{
+  "vix.executablePath": "/usr/local/bin/vix"
+}
+```
+
+Replace this path with the location of your Vix installation.
+
+This setting is also useful if you have several versions of Vix installed and want to use a particular one. Paths containing spaces are supported.
+
+## Platform support
+
+We've tested the extension with desktop VS Code on Linux.
+
+| Environment            | Status         |
+| ---------------------- | -------------- |
+| Linux                  | Tested         |
+| Windows                | Not yet tested |
+| macOS                  | Not yet tested |
+| Remote extension hosts | Not yet tested |
+| Web extension hosts    | Not yet tested |
+
+The extension does not currently provide its own C++ language server, IntelliSense configuration, debugger, or compilation database.
+
+## Workspace Trust
+
+You must trust your workspace before running Vix commands from the extension.
+
+Opening a project does not automatically install or update its dependencies, build it, or publish a package. These operations require an explicit command.
+
+The extension does not store Registry credentials. Authentication and network operations associated with package management are handled by the installed Vix Toolchain.
 
 ## Migration from Vix++ 0.1.x
 
-Version 0.2.0 keeps the Marketplace identity `vixcpp.vixpp-vscode` so existing installations can receive a future update. The historical `.vix` language, `source.vix` grammar, Vix++ snippets, `vixpp.*` commands and Vix++ executable/generated-directory settings are removed. This extension works with C++ and Vix manifests. It does not edit existing user settings or project files during migration.
+If you've used an earlier version of this extension, you may remember the `.vix` language, Vix++ snippets, and commands associated with the previous Vix++ implementation.
 
-This repository retains its MIT license. The official logo is derived from the owner-provided Vix asset without changing the original.
+Starting with version 0.2.0, these features have been removed. The extension works with C++ source files and native Vix projects.
+
+We've kept the original Marketplace identifier, `vixcpp.vixpp-vscode`, so existing installations can receive updates.
+
+Your existing project files and user settings are not automatically modified during the migration.
+
+## Documentation
+
+- [Getting started with Vix](https://vixcpp.com/docs/)
+- [Installation](https://vixcpp.com/docs/installation/)
+- [Standard](https://vixcpp.com/docs/standard/)
+- [Domains](https://vixcpp.com/docs/domains/)
+- [Toolchain](https://vixcpp.com/docs/toolchain/)
+- [Build system](https://vixcpp.com/docs/toolchain/build-system/)
+- [Command reference](https://vixcpp.com/docs/toolchain/commands/)
+- [Project and package files](https://vixcpp.com/docs/toolchain/manifests/)
+- [Diagnostics](https://vixcpp.com/docs/diagnostics/)
+
+## License
+
+This project is licensed under the MIT License.
